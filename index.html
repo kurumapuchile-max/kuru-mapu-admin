@@ -27,57 +27,32 @@
 html { scroll-behavior:smooth; }
 body { background:var(--negro); color:var(--texto); font-family:'DM Sans',sans-serif; min-height:100vh; }
 
-/* LOGIN */
 #login-screen {
   min-height:100vh; display:flex; align-items:center; justify-content:center;
   background: radial-gradient(ellipse 60% 60% at 50% 40%, rgba(0,255,136,0.06) 0%, transparent 70%);
 }
-.login-box {
-  background:var(--card); border:1px solid var(--border); border-radius:20px;
-  padding:48px; width:100%; max-width:400px;
-}
+.login-box { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:48px; width:100%; max-width:400px; }
 .login-logo { display:flex; align-items:center; gap:12px; margin-bottom:32px; }
 .login-logo img { width:40px; height:40px; border-radius:10px; }
 .login-logo span { font-family:'Syne',sans-serif; font-weight:700; font-size:20px; }
-.login-badge {
-  display:inline-block; background:var(--verde-dim); border:1px solid rgba(0,255,136,0.3);
-  color:var(--verde); font-size:11px; font-weight:600; letter-spacing:2px; text-transform:uppercase;
-  padding:4px 10px; border-radius:99px; margin-bottom:24px;
-}
+.login-badge { display:inline-block; background:var(--verde-dim); border:1px solid rgba(0,255,136,0.3); color:var(--verde); font-size:11px; font-weight:600; letter-spacing:2px; text-transform:uppercase; padding:4px 10px; border-radius:99px; margin-bottom:24px; }
 .login-box h2 { font-family:'Syne',sans-serif; font-size:26px; font-weight:800; margin-bottom:8px; }
 .login-box p { color:var(--texto-sec); font-size:14px; margin-bottom:32px; }
 .form-group { margin-bottom:16px; }
 .form-group label { display:block; font-size:12px; font-weight:500; color:var(--texto-sec); margin-bottom:6px; letter-spacing:0.5px; }
-.form-group input {
-  width:100%; background:var(--card2); border:1px solid var(--border); border-radius:10px;
-  padding:12px 14px; color:var(--texto); font-family:'DM Sans',sans-serif; font-size:15px;
-  outline:none; transition:border-color .2s;
-}
+.form-group input { width:100%; background:var(--card2); border:1px solid var(--border); border-radius:10px; padding:12px 14px; color:var(--texto); font-family:'DM Sans',sans-serif; font-size:15px; outline:none; transition:border-color .2s; }
 .form-group input:focus { border-color:var(--verde); }
-.btn-login {
-  width:100%; background:var(--verde); color:#000; border:none; border-radius:10px;
-  padding:14px; font-family:'Syne',sans-serif; font-weight:700; font-size:15px;
-  cursor:pointer; transition:background .2s; margin-top:8px;
-}
+.btn-login { width:100%; background:var(--verde); color:#000; border:none; border-radius:10px; padding:14px; font-family:'Syne',sans-serif; font-weight:700; font-size:15px; cursor:pointer; transition:background .2s; margin-top:8px; }
 .btn-login:hover { background:var(--verde-dark); }
 .login-error { color:var(--rojo); font-size:13px; margin-top:12px; display:none; text-align:center; }
 
-/* LAYOUT PRINCIPAL */
 #app { display:none; }
-.sidebar {
-  position:fixed; top:0; left:0; bottom:0; width:240px;
-  background:var(--card); border-right:1px solid var(--border);
-  padding:24px 16px; display:flex; flex-direction:column; z-index:50;
-}
+.sidebar { position:fixed; top:0; left:0; bottom:0; width:240px; background:var(--card); border-right:1px solid var(--border); padding:24px 16px; display:flex; flex-direction:column; z-index:50; overflow-y:auto; }
 .sidebar-logo { display:flex; align-items:center; gap:10px; padding:8px; margin-bottom:32px; }
 .sidebar-logo img { width:32px; height:32px; border-radius:8px; }
 .sidebar-logo span { font-family:'Syne',sans-serif; font-weight:700; font-size:16px; }
-.sidebar-section { font-size:10px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:var(--texto-sec); padding:0 12px; margin-bottom:8px; }
-.nav-item {
-  display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:8px;
-  color:var(--texto-sec); text-decoration:none; font-size:14px; cursor:pointer;
-  transition:all .2s; margin-bottom:2px; border:none; background:none; width:100%; text-align:left;
-}
+.sidebar-section { font-size:10px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:var(--texto-sec); padding:0 12px; margin-bottom:8px; margin-top:8px; }
+.nav-item { display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:8px; color:var(--texto-sec); text-decoration:none; font-size:14px; cursor:pointer; transition:all .2s; margin-bottom:2px; border:none; background:none; width:100%; text-align:left; }
 .nav-item:hover { background:var(--verde-dim); color:var(--texto); }
 .nav-item.active { background:var(--verde-dim); color:var(--verde); font-weight:500; }
 .nav-item .icon { font-size:16px; width:20px; text-align:center; }
@@ -85,51 +60,32 @@ body { background:var(--negro); color:var(--texto); font-family:'DM Sans',sans-s
 .user-info { padding:10px 12px; }
 .user-info .nombre { font-size:13px; font-weight:500; }
 .user-info .rol { font-size:11px; color:var(--verde); margin-top:2px; }
-.btn-logout {
-  display:flex; align-items:center; gap:8px; padding:8px 12px; border-radius:8px;
-  color:var(--texto-sec); font-size:13px; cursor:pointer; transition:all .2s;
-  border:none; background:none; width:100%; margin-top:8px;
-}
+.btn-logout { display:flex; align-items:center; gap:8px; padding:8px 12px; border-radius:8px; color:var(--texto-sec); font-size:13px; cursor:pointer; transition:all .2s; border:none; background:none; width:100%; margin-top:8px; }
 .btn-logout:hover { color:var(--rojo); background:var(--rojo-dim); }
 
 .main { margin-left:240px; padding:32px; min-height:100vh; }
 .page { display:none; }
 .page.active { display:block; }
 
-/* HEADER DE PÁGINA */
 .page-header { margin-bottom:32px; }
 .page-header h1 { font-family:'Syne',sans-serif; font-size:28px; font-weight:800; margin-bottom:4px; }
 .page-header p { color:var(--texto-sec); font-size:14px; }
 
-/* CARDS */
 .cards-row { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:24px; }
-.card {
-  background:var(--card); border:1px solid var(--border); border-radius:14px; padding:24px;
-  transition:border-color .2s;
-}
+.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:24px; transition:border-color .2s; }
 .card:hover { border-color:rgba(0,255,136,0.2); }
 .card-label { font-size:12px; color:var(--texto-sec); margin-bottom:12px; letter-spacing:0.5px; }
 .card-num { font-family:'Syne',sans-serif; font-size:36px; font-weight:800; color:var(--verde); line-height:1; }
 .card-sub { font-size:12px; color:var(--texto-sec); margin-top:6px; }
 .card-icon { font-size:24px; margin-bottom:12px; }
 
-/* FILTROS */
 .filtros { display:flex; gap:12px; margin-bottom:24px; align-items:center; flex-wrap:wrap; }
-.filtro-select {
-  background:var(--card); border:1px solid var(--border); border-radius:8px;
-  padding:8px 14px; color:var(--texto); font-family:'DM Sans',sans-serif; font-size:14px;
-  outline:none; cursor:pointer; transition:border-color .2s;
-}
-.filtro-select:focus { border-color:var(--verde); }
+.filtro-select, .filtro-input { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:8px 14px; color:var(--texto); font-family:'DM Sans',sans-serif; font-size:14px; outline:none; cursor:pointer; transition:border-color .2s; }
+.filtro-select:focus, .filtro-input:focus { border-color:var(--verde); }
 .filtro-select option { background:var(--card); }
-.btn-filtro {
-  background:var(--verde); color:#000; border:none; border-radius:8px;
-  padding:8px 20px; font-family:'Syne',sans-serif; font-weight:700; font-size:13px;
-  cursor:pointer; transition:background .2s;
-}
+.btn-filtro { background:var(--verde); color:#000; border:none; border-radius:8px; padding:8px 20px; font-family:'Syne',sans-serif; font-weight:700; font-size:13px; cursor:pointer; transition:background .2s; }
 .btn-filtro:hover { background:var(--verde-dark); }
 
-/* TABLA */
 .tabla-wrap { background:var(--card); border:1px solid var(--border); border-radius:14px; overflow:hidden; }
 .tabla-header { padding:16px 20px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; }
 .tabla-header h3 { font-family:'Syne',sans-serif; font-size:16px; font-weight:700; }
@@ -140,50 +96,86 @@ tr:last-child td { border-bottom:none; }
 tr:hover td { background:rgba(255,255,255,0.02); }
 .mono { font-family:'DM Mono',monospace; font-size:13px; color:var(--verde); }
 
-/* BADGES DE NIVEL */
-.nivel-badge {
-  display:inline-flex; align-items:center; gap:6px; padding:4px 10px;
-  border-radius:99px; font-size:12px; font-weight:600;
-}
-.nivel-vacio    { background:rgba(0,255,136,0.15); color:#00FF88; border:1px solid rgba(0,255,136,0.3); }
-.nivel-bajo     { background:rgba(100,200,100,0.15); color:#64C864; border:1px solid rgba(100,200,100,0.3); }
-.nivel-medio    { background:var(--amarillo-dim); color:var(--amarillo); border:1px solid rgba(255,214,0,0.3); }
-.nivel-alto     { background:var(--naranja-dim); color:var(--naranja); border:1px solid rgba(255,140,0,0.3); }
-.nivel-lleno    { background:var(--rojo-dim); color:var(--rojo); border:1px solid rgba(255,68,68,0.3); }
+.nivel-badge { display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:99px; font-size:12px; font-weight:600; }
+.nivel-vacio  { background:rgba(0,255,136,0.15); color:#00FF88; border:1px solid rgba(0,255,136,0.3); }
+.nivel-bajo   { background:rgba(100,200,100,0.15); color:#64C864; border:1px solid rgba(100,200,100,0.3); }
+.nivel-medio  { background:var(--amarillo-dim); color:var(--amarillo); border:1px solid rgba(255,214,0,0.3); }
+.nivel-alto   { background:var(--naranja-dim); color:var(--naranja); border:1px solid rgba(255,140,0,0.3); }
+.nivel-lleno  { background:var(--rojo-dim); color:var(--rojo); border:1px solid rgba(255,68,68,0.3); }
 
-/* BARRA DE PROGRESO */
 .barra-wrap { width:100%; background:var(--card2); border-radius:99px; height:6px; overflow:hidden; }
 .barra-fill { height:100%; border-radius:99px; transition:width .5s; }
-.barra-verde   { background:var(--verde); }
+.barra-verde    { background:var(--verde); }
 .barra-amarillo { background:var(--amarillo); }
 .barra-naranja  { background:var(--naranja); }
 .barra-rojo     { background:var(--rojo); }
 
-/* BATERÍA */
 .bat-icon { font-size:18px; }
 .bat-pct { font-family:'DM Mono',monospace; font-size:14px; font-weight:500; }
 
-/* GRÁFICO BARRAS SIMPLE */
 .chart-wrap { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:24px; margin-bottom:24px; }
 .chart-wrap h3 { font-family:'Syne',sans-serif; font-size:16px; font-weight:700; margin-bottom:20px; }
 .bar-chart { display:flex; gap:8px; align-items:flex-end; height:160px; }
-.bar-col { flex:1; display:flex; flex-direction:column; align-items:center; gap:6px; }
+.bar-col { flex:1; display:flex; flex-direction:column; align-items:center; gap:6px; min-width:0; }
 .bar-fill { width:100%; border-radius:6px 6px 0 0; background:var(--verde); min-height:4px; transition:height .5s; opacity:0.85; }
 .bar-fill:hover { opacity:1; }
-.bar-label { font-size:11px; color:var(--texto-sec); }
+.bar-label { font-size:11px; color:var(--texto-sec); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; width:100%; text-align:center; }
 .bar-val { font-size:11px; font-family:'DM Mono',monospace; color:var(--verde); }
 
-/* LOADING */
 .loading { display:flex; align-items:center; justify-content:center; padding:48px; color:var(--texto-sec); gap:12px; }
 .spinner { width:20px; height:20px; border:2px solid var(--border); border-top-color:var(--verde); border-radius:50%; animation:spin .8s linear infinite; }
 @keyframes spin { to { transform:rotate(360deg); } }
 
-/* GRID 2 COL */
 .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:24px; }
-
-/* EMPTY STATE */
 .empty { padding:48px; text-align:center; color:var(--texto-sec); }
 .empty-icon { font-size:40px; margin-bottom:12px; }
+
+/* REPORTE PDF */
+.reporte-filtros-card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:28px; margin-bottom:24px; }
+.reporte-filtros-card h3 { font-family:'Syne',sans-serif; font-size:16px; font-weight:700; margin-bottom:20px; }
+.reporte-grid { display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:16px; margin-bottom:20px; }
+.reporte-group label { display:block; font-size:12px; color:var(--texto-sec); margin-bottom:6px; letter-spacing:0.5px; }
+.btn-pdf-gen { background:var(--card2); color:var(--texto); border:1px solid var(--border); border-radius:8px; padding:8px 20px; font-family:'Syne',sans-serif; font-weight:700; font-size:13px; cursor:pointer; display:none; align-items:center; gap:8px; }
+.btn-pdf-gen:hover { border-color:var(--verde); color:var(--verde); }
+.btn-pdf-gen.visible { display:flex; }
+
+/* ESTILOS IMPRESIÓN */
+@media print {
+  * { -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
+  body { background:#fff !important; color:#000 !important; }
+  .sidebar, #login-screen, .reporte-filtros-card, .page-header, .btn-pdf-gen, .btn-filtro { display:none !important; }
+  #app { display:block !important; }
+  .main { margin-left:0 !important; padding:0 !important; }
+  .page { display:none !important; }
+  #page-reporte { display:block !important; }
+  .pdf-header { display:flex !important; }
+  .pdf-footer { display:block !important; }
+  .card { background:#F8FFF8 !important; border:1px solid #CCC !important; }
+  .card-num { color:#007A40 !important; }
+  .card-label, .card-sub { color:#666 !important; }
+  .chart-wrap, .tabla-wrap { background:#fff !important; border:1px solid #CCC !important; break-inside:avoid; }
+  .bar-fill { background:#007A40 !important; opacity:1 !important; }
+  .bar-label { color:#666 !important; }
+  .bar-val { color:#007A40 !important; }
+  th { background:#F0F0F0 !important; color:#333 !important; }
+  td { color:#000 !important; }
+  .mono { color:#007A40 !important; }
+  .cards-row { grid-template-columns:repeat(4,1fr) !important; }
+}
+
+.pdf-header { display:none; align-items:center; justify-content:space-between; padding:24px 0; border-bottom:3px solid #007A40; margin-bottom:24px; }
+.pdf-header-left { display:flex; align-items:center; gap:16px; }
+.pdf-header-left img { width:48px; height:48px; border-radius:10px; }
+.pdf-header-title { font-family:'Syne',sans-serif; font-size:22px; font-weight:800; color:#000; }
+.pdf-header-sub { font-size:13px; color:#666; margin-top:2px; }
+.pdf-header-right { text-align:right; }
+.pdf-header-periodo { font-size:13px; color:#007A40; font-weight:600; }
+.pdf-header-fecha { font-size:12px; color:#999; margin-top:4px; }
+.pdf-footer { display:none; margin-top:32px; padding-top:16px; border-top:1px solid #CCC; font-size:11px; color:#999; text-align:center; }
+@media print {
+  .pdf-header { display:flex !important; }
+  .pdf-footer { display:block !important; }
+}
 </style>
 </head>
 <body>
@@ -213,7 +205,6 @@ tr:hover td { background:rgba(255,255,255,0.02); }
 
 <!-- APP -->
 <div id="app">
-  <!-- SIDEBAR -->
   <div class="sidebar">
     <div class="sidebar-logo">
       <img src="logo.png" alt="KM" onerror="this.style.display='none'">
@@ -221,39 +212,27 @@ tr:hover td { background:rgba(255,255,255,0.02); }
     </div>
 
     <div class="sidebar-section">Principal</div>
-    <button class="nav-item active" onclick="showPage('resumen')" id="nav-resumen">
-      <span class="icon">📊</span> Resumen
-    </button>
-    <button class="nav-item" onclick="showPage('contenedores')" id="nav-contenedores">
-      <span class="icon">🗑️</span> Contenedores
-    </button>
-    <button class="nav-item" onclick="showPage('bateria')" id="nav-bateria">
-      <span class="icon">🔋</span> Baterías
-    </button>
+    <button class="nav-item active" onclick="showPage('resumen')" id="nav-resumen"><span class="icon">📊</span> Resumen</button>
+    <button class="nav-item" onclick="showPage('contenedores')" id="nav-contenedores"><span class="icon">🗑️</span> Contenedores</button>
+    <button class="nav-item" onclick="showPage('bateria')" id="nav-bateria"><span class="icon">🔋</span> Baterías</button>
 
-    <div class="sidebar-section" style="margin-top:16px">Reportes</div>
-    <button class="nav-item" onclick="showPage('mensual')" id="nav-mensual">
-      <span class="icon">📅</span> Por mes
-    </button>
-    <button class="nav-item" onclick="showPage('anual')" id="nav-anual">
-      <span class="icon">📈</span> Por año
-    </button>
-    <button class="nav-item" onclick="showPage('semestral')" id="nav-semestral">
-      <span class="icon">📋</span> Por semestre
-    </button>
+    <div class="sidebar-section">Reportes</div>
+    <button class="nav-item" onclick="showPage('mensual')" id="nav-mensual"><span class="icon">📅</span> Por mes</button>
+    <button class="nav-item" onclick="showPage('anual')" id="nav-anual"><span class="icon">📈</span> Por año</button>
+    <button class="nav-item" onclick="showPage('semestral')" id="nav-semestral"><span class="icon">📋</span> Por semestre</button>
+
+    <div class="sidebar-section">Exportar</div>
+    <button class="nav-item" onclick="showPage('reporte')" id="nav-reporte"><span class="icon">🖨️</span> Generar PDF</button>
 
     <div class="sidebar-bottom">
       <div class="user-info">
         <div class="nombre" id="sidebar-nombre">—</div>
         <div class="rol">Administrador</div>
       </div>
-      <button class="btn-logout" onclick="doLogout()">
-        <span>⬅️</span> Cerrar sesión
-      </button>
+      <button class="btn-logout" onclick="doLogout()"><span>⬅️</span> Cerrar sesión</button>
     </div>
   </div>
 
-  <!-- CONTENIDO -->
   <div class="main">
 
     <!-- RESUMEN -->
@@ -262,9 +241,7 @@ tr:hover td { background:rgba(255,255,255,0.02); }
         <h1>Resumen general</h1>
         <p>Estado del sistema en tiempo real — <span id="resumen-fecha"></span></p>
       </div>
-      <div class="cards-row" id="resumen-cards">
-        <div class="loading"><div class="spinner"></div> Cargando...</div>
-      </div>
+      <div class="cards-row" id="resumen-cards"><div class="loading"><div class="spinner"></div> Cargando...</div></div>
       <div class="grid-2">
         <div class="chart-wrap">
           <h3>Latas por mes — <span id="chart-anio"></span></h3>
@@ -272,10 +249,8 @@ tr:hover td { background:rgba(255,255,255,0.02); }
         </div>
         <div class="tabla-wrap">
           <div class="tabla-header"><h3>Top sectores este mes</h3></div>
-          <table>
-            <thead><tr><th>Sector / Condominio</th><th>Latas</th><th>Sesiones</th></tr></thead>
-            <tbody id="tabla-top-sectores"></tbody>
-          </table>
+          <table><thead><tr><th>Sector / Condominio</th><th>Latas</th><th>Sesiones</th></tr></thead>
+          <tbody id="tabla-top-sectores"></tbody></table>
         </div>
       </div>
     </div>
@@ -299,73 +274,53 @@ tr:hover td { background:rgba(255,255,255,0.02); }
       </div>
       <div class="tabla-wrap">
         <div class="tabla-header"><h3>Dispositivos por nivel de batería</h3></div>
-        <table>
-          <thead><tr><th>Dispositivo</th><th>Condominio / Sector</th><th>Batería</th><th>Última sesión</th></tr></thead>
-          <tbody id="tabla-bateria"></tbody>
-        </table>
+        <table><thead><tr><th>Dispositivo</th><th>Condominio / Sector</th><th>Batería</th><th>Última sesión</th></tr></thead>
+        <tbody id="tabla-bateria"></tbody></table>
       </div>
     </div>
 
     <!-- MENSUAL -->
     <div class="page" id="page-mensual">
-      <div class="page-header">
-        <h1>Reporte mensual</h1>
-        <p>Latas, sesiones y ranking por sector en un mes específico.</p>
-      </div>
+      <div class="page-header"><h1>Reporte mensual</h1><p>Latas, sesiones y ranking por sector en un mes específico.</p></div>
       <div class="filtros">
         <select class="filtro-select" id="mensual-anio"></select>
         <select class="filtro-select" id="mensual-mes">
-          <option value="1">Enero</option><option value="2">Febrero</option>
-          <option value="3">Marzo</option><option value="4">Abril</option>
-          <option value="5">Mayo</option><option value="6">Junio</option>
-          <option value="7">Julio</option><option value="8">Agosto</option>
-          <option value="9">Septiembre</option><option value="10">Octubre</option>
-          <option value="11">Noviembre</option><option value="12">Diciembre</option>
+          <option value="1">Enero</option><option value="2">Febrero</option><option value="3">Marzo</option>
+          <option value="4">Abril</option><option value="5">Mayo</option><option value="6">Junio</option>
+          <option value="7">Julio</option><option value="8">Agosto</option><option value="9">Septiembre</option>
+          <option value="10">Octubre</option><option value="11">Noviembre</option><option value="12">Diciembre</option>
         </select>
         <button class="btn-filtro" onclick="cargarMensual()">Ver reporte</button>
       </div>
       <div class="cards-row" id="mensual-cards"></div>
       <div class="tabla-wrap">
         <div class="tabla-header"><h3>Ranking por sector</h3></div>
-        <table>
-          <thead><tr><th>#</th><th>Sector</th><th>Condominio</th><th>Latas</th><th>Sesiones</th></tr></thead>
-          <tbody id="tabla-mensual"></tbody>
-        </table>
+        <table><thead><tr><th>#</th><th>Sector</th><th>Condominio</th><th>Latas</th><th>Sesiones</th></tr></thead>
+        <tbody id="tabla-mensual"></tbody></table>
       </div>
     </div>
 
     <!-- ANUAL -->
     <div class="page" id="page-anual">
-      <div class="page-header">
-        <h1>Reporte anual</h1>
-        <p>Evolución mensual y ranking total del año.</p>
-      </div>
+      <div class="page-header"><h1>Reporte anual</h1><p>Evolución mensual y ranking total del año.</p></div>
       <div class="filtros">
         <select class="filtro-select" id="anual-anio"></select>
         <button class="btn-filtro" onclick="cargarAnual()">Ver reporte</button>
       </div>
       <div class="cards-row" id="anual-cards"></div>
       <div class="grid-2">
-        <div class="chart-wrap">
-          <h3>Latas por mes</h3>
-          <div class="bar-chart" id="chart-anual"></div>
-        </div>
+        <div class="chart-wrap"><h3>Latas por mes</h3><div class="bar-chart" id="chart-anual"></div></div>
         <div class="tabla-wrap">
           <div class="tabla-header"><h3>Ranking anual por sector</h3></div>
-          <table>
-            <thead><tr><th>#</th><th>Sector / Condominio</th><th>Latas</th></tr></thead>
-            <tbody id="tabla-anual"></tbody>
-          </table>
+          <table><thead><tr><th>#</th><th>Sector / Condominio</th><th>Latas</th></tr></thead>
+          <tbody id="tabla-anual"></tbody></table>
         </div>
       </div>
     </div>
 
     <!-- SEMESTRAL -->
     <div class="page" id="page-semestral">
-      <div class="page-header">
-        <h1>Reporte semestral</h1>
-        <p>Comparativa de los dos semestres del año.</p>
-      </div>
+      <div class="page-header"><h1>Reporte semestral</h1><p>Comparativa de los dos semestres del año.</p></div>
       <div class="filtros">
         <select class="filtro-select" id="semestral-anio"></select>
         <select class="filtro-select" id="semestral-sem">
@@ -376,18 +331,88 @@ tr:hover td { background:rgba(255,255,255,0.02); }
       </div>
       <div class="cards-row" id="semestral-cards"></div>
       <div class="grid-2">
-        <div class="chart-wrap">
-          <h3>Latas por mes del semestre</h3>
-          <div class="bar-chart" id="chart-semestral"></div>
-        </div>
+        <div class="chart-wrap"><h3>Latas por mes del semestre</h3><div class="bar-chart" id="chart-semestral"></div></div>
         <div class="tabla-wrap">
           <div class="tabla-header"><h3>Ranking semestral</h3></div>
-          <table>
-            <thead><tr><th>#</th><th>Sector / Condominio</th><th>Latas</th></tr></thead>
-            <tbody id="tabla-semestral"></tbody>
-          </table>
+          <table><thead><tr><th>#</th><th>Sector / Condominio</th><th>Latas</th></tr></thead>
+          <tbody id="tabla-semestral"></tbody></table>
         </div>
       </div>
+    </div>
+
+    <!-- REPORTE PDF -->
+    <div class="page" id="page-reporte">
+      <div class="page-header">
+        <h1>Generar reporte PDF</h1>
+        <p>Filtra por período y sector, previsualiza y descarga el PDF imprimible.</p>
+      </div>
+
+      <div class="reporte-filtros-card">
+        <h3>📋 Configurar reporte</h3>
+        <div class="reporte-grid">
+          <div class="reporte-group">
+            <label>FECHA INICIO</label>
+            <input type="date" class="filtro-input" id="r-desde" style="width:100%">
+          </div>
+          <div class="reporte-group">
+            <label>FECHA FIN</label>
+            <input type="date" class="filtro-input" id="r-hasta" style="width:100%">
+          </div>
+          <div class="reporte-group">
+            <label>SECTOR</label>
+            <select class="filtro-select" id="r-sector" style="width:100%">
+              <option value="todos">Todos los sectores</option>
+            </select>
+          </div>
+          <div class="reporte-group">
+            <label>CONDOMINIO</label>
+            <select class="filtro-select" id="r-condominio" style="width:100%">
+              <option value="todos">Todos los condominios</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:center">
+          <button class="btn-filtro" onclick="generarReporte()">Ver reporte</button>
+          <button class="btn-pdf-gen" id="btn-pdf-gen" onclick="window.print()">🖨️ Descargar PDF</button>
+        </div>
+      </div>
+
+      <!-- PDF HEADER (solo impresión) -->
+      <div class="pdf-header">
+        <div class="pdf-header-left">
+          <img src="logo.png" alt="KM" onerror="this.style.display='none'">
+          <div>
+            <div class="pdf-header-title">Kuru Mapu — Reporte de Reciclaje</div>
+            <div class="pdf-header-sub" id="pdf-subtitulo">Sistema de reciclaje inteligente de latas — Temuco, Chile</div>
+          </div>
+        </div>
+        <div class="pdf-header-right">
+          <div class="pdf-header-periodo" id="pdf-periodo"></div>
+          <div class="pdf-header-fecha" id="pdf-emision"></div>
+        </div>
+      </div>
+
+      <!-- STATS REPORTE -->
+      <div class="cards-row" id="reporte-stats" style="display:none"></div>
+
+      <!-- GRÁFICO REPORTE -->
+      <div class="chart-wrap" id="reporte-chart-wrap" style="display:none">
+        <h3>Evolución de latas recicladas por período</h3>
+        <div class="bar-chart" id="reporte-chart"></div>
+      </div>
+
+      <!-- TABLA REPORTE -->
+      <div class="tabla-wrap" id="reporte-tabla-wrap" style="display:none">
+        <div class="tabla-header"><h3>Ranking por sector / condominio</h3></div>
+        <table>
+          <thead><tr><th>#</th><th>Sector</th><th>Condominio</th><th>Latas</th><th>Kg reciclados</th><th>Sesiones</th></tr></thead>
+          <tbody id="reporte-tabla"></tbody>
+        </table>
+      </div>
+
+      <!-- PDF FOOTER -->
+      <div class="pdf-footer" id="pdf-footer"></div>
+
     </div>
 
   </div>
@@ -398,10 +423,8 @@ const API = 'https://abollalatas-api-production.up.railway.app';
 const LATAS_MAX = 400;
 let token = localStorage.getItem('km_admin_token');
 let userNombre = localStorage.getItem('km_admin_nombre');
-
 const MESES = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
 
-// ── AUTH ────────────────────────────────────────────────────────
 async function doLogin() {
   const email = document.getElementById('login-email').value;
   const pass  = document.getElementById('login-pass').value;
@@ -414,17 +437,12 @@ async function doLogin() {
     });
     const data = await res.json();
     if (data.token) {
-      token = data.token;
-      userNombre = data.nombre;
+      token = data.token; userNombre = data.nombre;
       localStorage.setItem('km_admin_token', token);
       localStorage.setItem('km_admin_nombre', userNombre);
       iniciarApp();
-    } else {
-      errEl.style.display = 'block';
-    }
-  } catch {
-    errEl.style.display = 'block';
-  }
+    } else { errEl.style.display = 'block'; }
+  } catch { errEl.style.display = 'block'; }
 }
 
 function doLogout() {
@@ -436,13 +454,10 @@ function doLogout() {
 }
 
 async function apiGet(path) {
-  const res = await fetch(`${API}${path}`, {
-    headers: { 'Authorization': `Bearer ${token}` }
-  });
+  const res = await fetch(`${API}${path}`, { headers: { 'Authorization': `Bearer ${token}` } });
   return await res.json();
 }
 
-// ── INIT ────────────────────────────────────────────────────────
 function iniciarApp() {
   document.getElementById('login-screen').style.display = 'none';
   document.getElementById('app').style.display = 'block';
@@ -450,36 +465,52 @@ function iniciarApp() {
   document.getElementById('resumen-fecha').textContent = new Date().toLocaleDateString('es-CL', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
   document.getElementById('chart-anio').textContent = new Date().getFullYear();
 
-  // Poblar selects de años
   const anioActual = new Date().getFullYear();
   ['mensual-anio','anual-anio','semestral-anio'].forEach(id => {
     const sel = document.getElementById(id);
     for (let a = anioActual; a >= 2025; a--) {
       const opt = document.createElement('option');
-      opt.value = a; opt.textContent = a;
-      sel.appendChild(opt);
+      opt.value = a; opt.textContent = a; sel.appendChild(opt);
     }
   });
-  // Mes actual por defecto
   document.getElementById('mensual-mes').value = new Date().getMonth() + 1;
 
+  // Fechas por defecto para reporte
+  const hoy = new Date();
+  const primerDia = new Date(hoy.getFullYear(), hoy.getMonth(), 1);
+  document.getElementById('r-desde').value = primerDia.toISOString().split('T')[0];
+  document.getElementById('r-hasta').value = hoy.toISOString().split('T')[0];
+
+  // Cargar opciones de sector/condominio para el reporte
+  cargarOpcionesFiltros();
   cargarResumen();
+}
+
+async function cargarOpcionesFiltros() {
+  try {
+    const data = await apiGet('/api/stats/rango?desde=2020-01-01&hasta=2099-12-31');
+    const selSector = document.getElementById('r-sector');
+    const selCond   = document.getElementById('r-condominio');
+    (data.sectores_disponibles || []).forEach(s => {
+      const opt = document.createElement('option'); opt.value = s; opt.textContent = s; selSector.appendChild(opt);
+    });
+    (data.condominios_disponibles || []).forEach(c => {
+      const opt = document.createElement('option'); opt.value = c; opt.textContent = c; selCond.appendChild(opt);
+    });
+  } catch {}
 }
 
 if (token) iniciarApp();
 
-// ── NAVEGACIÓN ──────────────────────────────────────────────────
 function showPage(id) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
   document.getElementById('page-' + id).classList.add('active');
   document.getElementById('nav-' + id).classList.add('active');
-
   if (id === 'contenedores') cargarContenedores();
   if (id === 'bateria') cargarBateria();
 }
 
-// ── RESUMEN ────────────────────────────────────────────────────
 async function cargarResumen() {
   const anio = new Date().getFullYear();
   const mes  = new Date().getMonth() + 1;
@@ -489,40 +520,15 @@ async function cargarResumen() {
       apiGet(`/api/stats/mensual?anio=${anio}&mes=${mes}`),
       apiGet(`/api/stats/anual?anio=${anio}`)
     ]);
-
-    const totalDisp = mapa.length;
-    const latasMes  = statsMes.totales?.total_latas || 0;
+    const latasMes = statsMes.totales?.total_latas || 0;
     const sesionesMes = statsMes.totales?.total_sesiones || 0;
     const latasAnio = statsAnio.total_latas || 0;
-
     document.getElementById('resumen-cards').innerHTML = `
-      <div class="card">
-        <div class="card-icon">🗑️</div>
-        <div class="card-label">ESTACIONES ACTIVAS</div>
-        <div class="card-num">${totalDisp}</div>
-        <div class="card-sub">dispositivos registrados</div>
-      </div>
-      <div class="card">
-        <div class="card-icon">♻️</div>
-        <div class="card-label">LATAS ESTE MES</div>
-        <div class="card-num">${latasMes.toLocaleString('es-CL')}</div>
-        <div class="card-sub">${sesionesMes} sesiones</div>
-      </div>
-      <div class="card">
-        <div class="card-icon">📈</div>
-        <div class="card-label">LATAS ESTE AÑO</div>
-        <div class="card-num">${latasAnio.toLocaleString('es-CL')}</div>
-        <div class="card-sub">${anio}</div>
-      </div>
-      <div class="card">
-        <div class="card-icon">⚖️</div>
-        <div class="card-label">KG RECICLADOS AÑO</div>
-        <div class="card-num">${(latasAnio * 0.015).toFixed(1)}</div>
-        <div class="card-sub">estimado (15g/lata)</div>
-      </div>
+      <div class="card"><div class="card-icon">🗑️</div><div class="card-label">ESTACIONES ACTIVAS</div><div class="card-num">${mapa.length}</div><div class="card-sub">dispositivos registrados</div></div>
+      <div class="card"><div class="card-icon">♻️</div><div class="card-label">LATAS ESTE MES</div><div class="card-num">${latasMes.toLocaleString('es-CL')}</div><div class="card-sub">${sesionesMes} sesiones</div></div>
+      <div class="card"><div class="card-icon">📈</div><div class="card-label">LATAS ESTE AÑO</div><div class="card-num">${latasAnio.toLocaleString('es-CL')}</div><div class="card-sub">${anio}</div></div>
+      <div class="card"><div class="card-icon">⚖️</div><div class="card-label">KG RECICLADOS AÑO</div><div class="card-num">${(latasAnio * 0.015).toFixed(1)}</div><div class="card-sub">estimado (15g/lata)</div></div>
     `;
-
-    // Gráfico mensual del año
     const porMes = statsAnio.por_mes || [];
     const maxVal = Math.max(...porMes.map(m => m.total_latas), 1);
     const chartEl = document.getElementById('chart-mensual');
@@ -534,142 +540,79 @@ async function cargarResumen() {
       const altura = Math.max((val / maxVal) * 140, val > 0 ? 6 : 2);
       const col = document.createElement('div');
       col.className = 'bar-col';
-      col.innerHTML = `
-        <div class="bar-val">${val > 0 ? val : ''}</div>
-        <div class="bar-fill" style="height:${altura}px;opacity:${val > 0 ? 0.85 : 0.2}"></div>
-        <div class="bar-label">${nombre}</div>
-      `;
+      col.innerHTML = `<div class="bar-val">${val > 0 ? val : ''}</div><div class="bar-fill" style="height:${altura}px;opacity:${val > 0 ? 0.85 : 0.2}"></div><div class="bar-label">${nombre}</div>`;
       chartEl.appendChild(col);
     });
-
-    // Top sectores
     const ranking = statsMes.ranking || [];
     const tbodyEl = document.getElementById('tabla-top-sectores');
-    if (ranking.length === 0) {
-      tbodyEl.innerHTML = '<tr><td colspan="3" style="text-align:center;color:var(--texto-sec);padding:32px">Sin datos este mes</td></tr>';
-    } else {
-      tbodyEl.innerHTML = ranking.slice(0,8).map(r => `
-        <tr>
-          <td>
-            <div style="font-size:14px">${r.sector || '—'}</div>
-            <div style="font-size:12px;color:var(--texto-sec)">${r.condominio || '—'}</div>
-          </td>
-          <td class="mono">${(r.total_latas||0).toLocaleString('es-CL')}</td>
-          <td style="color:var(--texto-sec)">${r.total_sesiones||0}</td>
-        </tr>
-      `).join('');
-    }
-  } catch (e) {
-    document.getElementById('resumen-cards').innerHTML = `<div class="empty"><div class="empty-icon">⚠️</div>Error cargando datos</div>`;
-  }
+    tbodyEl.innerHTML = ranking.length
+      ? ranking.slice(0,8).map(r => `<tr><td><div>${r.sector||'—'}</div><div style="font-size:12px;color:var(--texto-sec)">${r.condominio||'—'}</div></td><td class="mono">${(r.total_latas||0).toLocaleString('es-CL')}</td><td style="color:var(--texto-sec)">${r.total_sesiones||0}</td></tr>`).join('')
+      : '<tr><td colspan="3" style="text-align:center;color:var(--texto-sec);padding:32px">Sin datos este mes</td></tr>';
+  } catch { document.getElementById('resumen-cards').innerHTML = '<div class="empty"><div class="empty-icon">⚠️</div>Error cargando datos</div>'; }
 }
 
-// ── CONTENEDORES ────────────────────────────────────────────────
 async function cargarContenedores() {
   const grid = document.getElementById('contenedores-grid');
   grid.innerHTML = '<div class="loading"><div class="spinner"></div> Cargando...</div>';
   try {
     const mapa = await apiGet('/api/mapa');
-    if (mapa.length === 0) {
-      grid.innerHTML = '<div class="empty" style="grid-column:1/-1"><div class="empty-icon">📭</div>No hay dispositivos registrados</div>';
-      return;
-    }
+    if (!mapa.length) { grid.innerHTML = '<div class="empty" style="grid-column:1/-1"><div class="empty-icon">📭</div>No hay dispositivos registrados</div>'; return; }
     grid.innerHTML = mapa.map(d => {
-      const latas = d.total_latas_historico || 0;
-      // Calculamos el nivel como porcentaje del máximo (400 latas)
-      // Usamos el historial acumulado desde el último vaciado (aprox con latas del mes)
       const lataMes = d.total_latas_mes_actual || 0;
       const pct = Math.min(Math.round((lataMes / LATAS_MAX) * 100), 100);
-
       let nivelClass, nivelLabel, barClass;
-      if (pct === 0)       { nivelClass = 'nivel-vacio';  nivelLabel = '● Vacío';          barClass = 'barra-verde'; }
-      else if (pct < 25)   { nivelClass = 'nivel-bajo';   nivelLabel = '● Menos de ¼';     barClass = 'barra-verde'; }
-      else if (pct < 50)   { nivelClass = 'nivel-bajo';   nivelLabel = '● Menos de mitad';  barClass = 'barra-verde'; }
-      else if (pct < 75)   { nivelClass = 'nivel-medio';  nivelLabel = '● A la mitad';      barClass = 'barra-amarillo'; }
-      else if (pct < 100)  { nivelClass = 'nivel-alto';   nivelLabel = '● Más de mitad';    barClass = 'barra-naranja'; }
-      else                  { nivelClass = 'nivel-lleno';  nivelLabel = '● LLENO';           barClass = 'barra-rojo'; }
-
-      return `
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px">
-            <div>
-              <div class="mono" style="font-size:12px;margin-bottom:4px">${d.device_id}</div>
-              <div style="font-weight:600;font-size:15px">${d.nombre || d.device_id}</div>
-            </div>
-            <span class="nivel-badge ${nivelClass}">${nivelLabel}</span>
-          </div>
-          <div style="font-size:13px;color:var(--texto-sec);margin-bottom:4px">${d.condominio || '—'} · ${d.sector || '—'}</div>
-          <div style="font-size:13px;color:var(--texto-sec);margin-bottom:16px">${d.sector_geografico || ''}</div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-            <span style="font-size:12px;color:var(--texto-sec)">Latas este mes</span>
-            <span class="mono" style="font-size:13px">${lataMes} / ${LATAS_MAX}</span>
-          </div>
-          <div class="barra-wrap">
-            <div class="barra-fill ${barClass}" style="width:${pct}%"></div>
-          </div>
-          <div style="margin-top:12px;display:flex;justify-content:space-between">
-            <span style="font-size:12px;color:var(--texto-sec)">Total histórico</span>
-            <span style="font-size:12px;color:var(--verde)">${latas.toLocaleString('es-CL')} latas</span>
-          </div>
+      if (pct === 0)      { nivelClass='nivel-vacio'; nivelLabel='● Vacío';         barClass='barra-verde'; }
+      else if (pct < 25)  { nivelClass='nivel-bajo';  nivelLabel='● Menos de ¼';    barClass='barra-verde'; }
+      else if (pct < 50)  { nivelClass='nivel-bajo';  nivelLabel='● Menos de mitad'; barClass='barra-verde'; }
+      else if (pct < 75)  { nivelClass='nivel-medio'; nivelLabel='● A la mitad';     barClass='barra-amarillo'; }
+      else if (pct < 100) { nivelClass='nivel-alto';  nivelLabel='● Más de mitad';   barClass='barra-naranja'; }
+      else                 { nivelClass='nivel-lleno'; nivelLabel='● LLENO';          barClass='barra-rojo'; }
+      return `<div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px">
+          <div><div class="mono" style="font-size:12px;margin-bottom:4px">${d.device_id}</div><div style="font-weight:600;font-size:15px">${d.nombre||d.device_id}</div></div>
+          <span class="nivel-badge ${nivelClass}">${nivelLabel}</span>
         </div>
-      `;
+        <div style="font-size:13px;color:var(--texto-sec);margin-bottom:4px">${d.condominio||'—'} · ${d.sector||'—'}</div>
+        <div style="font-size:13px;color:var(--texto-sec);margin-bottom:16px">${d.sector_geografico||''}</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <span style="font-size:12px;color:var(--texto-sec)">Latas este mes</span>
+          <span class="mono" style="font-size:13px">${lataMes} / ${LATAS_MAX}</span>
+        </div>
+        <div class="barra-wrap"><div class="barra-fill ${barClass}" style="width:${pct}%"></div></div>
+        <div style="margin-top:12px;display:flex;justify-content:space-between">
+          <span style="font-size:12px;color:var(--texto-sec)">Total histórico</span>
+          <span style="font-size:12px;color:var(--verde)">${(d.total_latas_historico||0).toLocaleString('es-CL')} latas</span>
+        </div>
+      </div>`;
     }).join('');
-  } catch {
-    grid.innerHTML = '<div class="empty" style="grid-column:1/-1"><div class="empty-icon">⚠️</div>Error cargando contenedores</div>';
-  }
+  } catch { grid.innerHTML = '<div class="empty" style="grid-column:1/-1"><div class="empty-icon">⚠️</div>Error cargando contenedores</div>'; }
 }
 
-// ── BATERÍAS ─────────────────────────────────────────────────────
 async function cargarBateria() {
   const tbody = document.getElementById('tabla-bateria');
   tbody.innerHTML = '<tr><td colspan="4"><div class="loading"><div class="spinner"></div> Cargando...</div></td></tr>';
   try {
     const data = await apiGet('/api/dispositivos/bateria');
-    if (!data.length) {
-      tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--texto-sec);padding:32px">Sin datos de batería</td></tr>';
-      return;
-    }
+    if (!data.length) { tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--texto-sec);padding:32px">Sin datos de batería</td></tr>'; return; }
     tbody.innerHTML = data.map(d => {
       const pct = d.bat_pct ?? '—';
-      let batColor = 'var(--verde)';
-      let batIcon = '🔋';
+      let batColor = 'var(--verde)', batIcon = '🔋';
       if (typeof pct === 'number') {
         if (pct < 20) { batColor = 'var(--rojo)'; batIcon = '🪫'; }
-        else if (pct < 40) { batColor = 'var(--naranja)'; }
-        else if (pct < 60) { batColor = 'var(--amarillo)'; }
+        else if (pct < 40) batColor = 'var(--naranja)';
+        else if (pct < 60) batColor = 'var(--amarillo)';
       }
       const fecha = d.ultima_sesion ? new Date(d.ultima_sesion).toLocaleDateString('es-CL', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' }) : '—';
-      return `
-        <tr>
-          <td>
-            <div class="mono" style="font-size:12px;color:var(--texto-sec)">${d.device_id}</div>
-            <div style="font-size:14px;font-weight:500">${d.nombre || d.device_id}</div>
-          </td>
-          <td>
-            <div style="font-size:14px">${d.condominio || '—'}</div>
-            <div style="font-size:12px;color:var(--texto-sec)">${d.sector || '—'}</div>
-          </td>
-          <td>
-            <div style="display:flex;align-items:center;gap:8px">
-              <span class="bat-icon">${batIcon}</span>
-              <div>
-                <div class="bat-pct" style="color:${batColor}">${typeof pct === 'number' ? pct + '%' : '—'}</div>
-                <div class="barra-wrap" style="width:80px;margin-top:4px">
-                  <div class="barra-fill" style="width:${pct||0}%;background:${batColor}"></div>
-                </div>
-              </div>
-            </div>
-          </td>
-          <td style="font-size:13px;color:var(--texto-sec)">${fecha}</td>
-        </tr>
-      `;
+      return `<tr>
+        <td><div class="mono" style="font-size:12px;color:var(--texto-sec)">${d.device_id}</div><div style="font-size:14px;font-weight:500">${d.nombre||d.device_id}</div></td>
+        <td><div>${d.condominio||'—'}</div><div style="font-size:12px;color:var(--texto-sec)">${d.sector||'—'}</div></td>
+        <td><div style="display:flex;align-items:center;gap:8px"><span class="bat-icon">${batIcon}</span><div><div class="bat-pct" style="color:${batColor}">${typeof pct==='number'?pct+'%':'—'}</div><div class="barra-wrap" style="width:80px;margin-top:4px"><div class="barra-fill" style="width:${pct||0}%;background:${batColor}"></div></div></div></div></td>
+        <td style="font-size:13px;color:var(--texto-sec)">${fecha}</td>
+      </tr>`;
     }).join('');
-  } catch {
-    tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--rojo);padding:32px">Error cargando baterías</td></tr>';
-  }
+  } catch { tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--rojo);padding:32px">Error cargando baterías</td></tr>'; }
 }
 
-// ── MENSUAL ──────────────────────────────────────────────────────
 async function cargarMensual() {
   const anio = document.getElementById('mensual-anio').value;
   const mes  = document.getElementById('mensual-mes').value;
@@ -679,76 +622,30 @@ async function cargarMensual() {
     const latas = data.totales?.total_latas || 0;
     const sesiones = data.totales?.total_sesiones || 0;
     document.getElementById('mensual-cards').innerHTML = `
-      <div class="card">
-        <div class="card-label">LATAS TOTALES</div>
-        <div class="card-num">${latas.toLocaleString('es-CL')}</div>
-        <div class="card-sub">${MESES[mes-1]} ${anio}</div>
-      </div>
-      <div class="card">
-        <div class="card-label">SESIONES</div>
-        <div class="card-num">${sesiones}</div>
-        <div class="card-sub">registros de reciclaje</div>
-      </div>
-      <div class="card">
-        <div class="card-label">KG RECICLADOS</div>
-        <div class="card-num">${(latas * 0.015).toFixed(1)}</div>
-        <div class="card-sub">estimado (15g/lata)</div>
-      </div>
-      <div class="card">
-        <div class="card-label">SECTORES ACTIVOS</div>
-        <div class="card-num">${(data.ranking||[]).length}</div>
-        <div class="card-sub">con actividad este mes</div>
-      </div>
+      <div class="card"><div class="card-label">LATAS TOTALES</div><div class="card-num">${latas.toLocaleString('es-CL')}</div><div class="card-sub">${MESES[mes-1]} ${anio}</div></div>
+      <div class="card"><div class="card-label">SESIONES</div><div class="card-num">${sesiones}</div><div class="card-sub">registros de reciclaje</div></div>
+      <div class="card"><div class="card-label">KG RECICLADOS</div><div class="card-num">${(latas * 0.015).toFixed(1)}</div><div class="card-sub">estimado (15g/lata)</div></div>
+      <div class="card"><div class="card-label">SECTORES ACTIVOS</div><div class="card-num">${(data.ranking||[]).length}</div><div class="card-sub">con actividad este mes</div></div>
     `;
-    const tbody = document.getElementById('tabla-mensual');
     const ranking = data.ranking || [];
-    if (!ranking.length) {
-      tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--texto-sec);padding:32px">Sin datos para este período</td></tr>';
-    } else {
-      tbody.innerHTML = ranking.map((r,i) => `
-        <tr>
-          <td style="color:var(--texto-sec)">${i+1}</td>
-          <td>${r.sector || '—'}</td>
-          <td style="color:var(--texto-sec)">${r.condominio || '—'}</td>
-          <td class="mono">${(r.total_latas||0).toLocaleString('es-CL')}</td>
-          <td style="color:var(--texto-sec)">${r.total_sesiones||0}</td>
-        </tr>
-      `).join('');
-    }
-  } catch {
-    document.getElementById('mensual-cards').innerHTML = '<div class="empty">Error cargando datos</div>';
-  }
+    document.getElementById('tabla-mensual').innerHTML = ranking.length
+      ? ranking.map((r,i) => `<tr><td style="color:var(--texto-sec)">${i+1}</td><td>${r.sector||'—'}</td><td style="color:var(--texto-sec)">${r.condominio||'—'}</td><td class="mono">${(r.total_latas||0).toLocaleString('es-CL')}</td><td style="color:var(--texto-sec)">${r.total_sesiones||0}</td></tr>`).join('')
+      : '<tr><td colspan="5" style="text-align:center;color:var(--texto-sec);padding:32px">Sin datos para este período</td></tr>';
+  } catch { document.getElementById('mensual-cards').innerHTML = '<div class="empty">Error cargando datos</div>'; }
 }
 
-// ── ANUAL ────────────────────────────────────────────────────────
 async function cargarAnual() {
   const anio = document.getElementById('anual-anio').value;
   document.getElementById('anual-cards').innerHTML = '<div class="loading"><div class="spinner"></div></div>';
   try {
     const data = await apiGet(`/api/stats/anual?anio=${anio}`);
     const latas = data.total_latas || 0;
-    const sesiones = data.total_sesiones || 0;
     document.getElementById('anual-cards').innerHTML = `
-      <div class="card">
-        <div class="card-label">LATAS TOTALES ${anio}</div>
-        <div class="card-num">${latas.toLocaleString('es-CL')}</div>
-      </div>
-      <div class="card">
-        <div class="card-label">SESIONES ${anio}</div>
-        <div class="card-num">${sesiones}</div>
-      </div>
-      <div class="card">
-        <div class="card-label">KG RECICLADOS</div>
-        <div class="card-num">${(latas * 0.015).toFixed(1)}</div>
-        <div class="card-sub">estimado</div>
-      </div>
-      <div class="card">
-        <div class="card-label">PROMEDIO MENSUAL</div>
-        <div class="card-num">${Math.round(latas/12).toLocaleString('es-CL')}</div>
-        <div class="card-sub">latas/mes</div>
-      </div>
+      <div class="card"><div class="card-label">LATAS TOTALES ${anio}</div><div class="card-num">${latas.toLocaleString('es-CL')}</div></div>
+      <div class="card"><div class="card-label">SESIONES ${anio}</div><div class="card-num">${data.total_sesiones||0}</div></div>
+      <div class="card"><div class="card-label">KG RECICLADOS</div><div class="card-num">${(latas * 0.015).toFixed(1)}</div><div class="card-sub">estimado</div></div>
+      <div class="card"><div class="card-label">PROMEDIO MENSUAL</div><div class="card-num">${Math.round(latas/12).toLocaleString('es-CL')}</div><div class="card-sub">latas/mes</div></div>
     `;
-    // Gráfico
     const porMes = data.por_mes || [];
     const maxVal = Math.max(...porMes.map(m => m.total_latas), 1);
     const chartEl = document.getElementById('chart-anual');
@@ -760,33 +657,16 @@ async function cargarAnual() {
       const altura = Math.max((val / maxVal) * 140, val > 0 ? 6 : 2);
       const col = document.createElement('div');
       col.className = 'bar-col';
-      col.innerHTML = `
-        <div class="bar-val">${val > 0 ? val : ''}</div>
-        <div class="bar-fill" style="height:${altura}px;opacity:${val > 0 ? 0.85 : 0.2}"></div>
-        <div class="bar-label">${nombre}</div>
-      `;
+      col.innerHTML = `<div class="bar-val">${val > 0 ? val : ''}</div><div class="bar-fill" style="height:${altura}px;opacity:${val > 0 ? 0.85 : 0.2}"></div><div class="bar-label">${nombre}</div>`;
       chartEl.appendChild(col);
     });
-    // Ranking
     const ranking = data.ranking || [];
     document.getElementById('tabla-anual').innerHTML = ranking.length
-      ? ranking.slice(0,10).map((r,i) => `
-          <tr>
-            <td style="color:var(--texto-sec)">${i+1}</td>
-            <td>
-              <div>${r.sector || '—'}</div>
-              <div style="font-size:12px;color:var(--texto-sec)">${r.condominio || '—'}</div>
-            </td>
-            <td class="mono">${(r.total_latas||0).toLocaleString('es-CL')}</td>
-          </tr>
-        `).join('')
+      ? ranking.slice(0,10).map((r,i) => `<tr><td style="color:var(--texto-sec)">${i+1}</td><td><div>${r.sector||'—'}</div><div style="font-size:12px;color:var(--texto-sec)">${r.condominio||'—'}</div></td><td class="mono">${(r.total_latas||0).toLocaleString('es-CL')}</td></tr>`).join('')
       : '<tr><td colspan="3" style="text-align:center;color:var(--texto-sec);padding:32px">Sin datos para este año</td></tr>';
-  } catch {
-    document.getElementById('anual-cards').innerHTML = '<div class="empty">Error cargando datos</div>';
-  }
+  } catch { document.getElementById('anual-cards').innerHTML = '<div class="empty">Error cargando datos</div>'; }
 }
 
-// ── SEMESTRAL ────────────────────────────────────────────────────
 async function cargarSemestral() {
   const anio = document.getElementById('semestral-anio').value;
   const sem  = document.getElementById('semestral-sem').value;
@@ -794,28 +674,12 @@ async function cargarSemestral() {
   try {
     const data = await apiGet(`/api/stats/semestral?anio=${anio}&semestre=${sem}`);
     const latas = data.total_latas || 0;
-    const sesiones = data.total_sesiones || 0;
     document.getElementById('semestral-cards').innerHTML = `
-      <div class="card">
-        <div class="card-label">LATAS ${sem}° SEMESTRE ${anio}</div>
-        <div class="card-num">${latas.toLocaleString('es-CL')}</div>
-      </div>
-      <div class="card">
-        <div class="card-label">SESIONES</div>
-        <div class="card-num">${sesiones}</div>
-      </div>
-      <div class="card">
-        <div class="card-label">KG RECICLADOS</div>
-        <div class="card-num">${(latas * 0.015).toFixed(1)}</div>
-        <div class="card-sub">estimado</div>
-      </div>
-      <div class="card">
-        <div class="card-label">MESES ACTIVOS</div>
-        <div class="card-num">${(data.por_mes||[]).filter(m=>m.total_latas>0).length}</div>
-        <div class="card-sub">de 6 posibles</div>
-      </div>
+      <div class="card"><div class="card-label">LATAS ${sem}° SEMESTRE ${anio}</div><div class="card-num">${latas.toLocaleString('es-CL')}</div></div>
+      <div class="card"><div class="card-label">SESIONES</div><div class="card-num">${data.total_sesiones||0}</div></div>
+      <div class="card"><div class="card-label">KG RECICLADOS</div><div class="card-num">${(latas * 0.015).toFixed(1)}</div><div class="card-sub">estimado</div></div>
+      <div class="card"><div class="card-label">MESES ACTIVOS</div><div class="card-num">${(data.por_mes||[]).filter(m=>m.total_latas>0).length}</div><div class="card-sub">de 6 posibles</div></div>
     `;
-    // Gráfico
     const porMes = data.por_mes || [];
     const mesesSem = sem === '1' ? MESES.slice(0,6) : MESES.slice(6,12);
     const maxVal = Math.max(...porMes.map(m => m.total_latas), 1);
@@ -828,30 +692,80 @@ async function cargarSemestral() {
       const altura = Math.max((val / maxVal) * 140, val > 0 ? 6 : 2);
       const col = document.createElement('div');
       col.className = 'bar-col';
-      col.innerHTML = `
-        <div class="bar-val">${val > 0 ? val : ''}</div>
-        <div class="bar-fill" style="height:${altura}px;opacity:${val > 0 ? 0.85 : 0.2}"></div>
-        <div class="bar-label">${nombre}</div>
-      `;
+      col.innerHTML = `<div class="bar-val">${val > 0 ? val : ''}</div><div class="bar-fill" style="height:${altura}px;opacity:${val > 0 ? 0.85 : 0.2}"></div><div class="bar-label">${nombre}</div>`;
       chartEl.appendChild(col);
     });
-    // Ranking
     const ranking = data.ranking || [];
     document.getElementById('tabla-semestral').innerHTML = ranking.length
-      ? ranking.slice(0,10).map((r,i) => `
-          <tr>
-            <td style="color:var(--texto-sec)">${i+1}</td>
-            <td>
-              <div>${r.sector || '—'}</div>
-              <div style="font-size:12px;color:var(--texto-sec)">${r.condominio || '—'}</div>
-            </td>
-            <td class="mono">${(r.total_latas||0).toLocaleString('es-CL')}</td>
-          </tr>
-        `).join('')
+      ? ranking.slice(0,10).map((r,i) => `<tr><td style="color:var(--texto-sec)">${i+1}</td><td><div>${r.sector||'—'}</div><div style="font-size:12px;color:var(--texto-sec)">${r.condominio||'—'}</div></td><td class="mono">${(r.total_latas||0).toLocaleString('es-CL')}</td></tr>`).join('')
       : '<tr><td colspan="3" style="text-align:center;color:var(--texto-sec);padding:32px">Sin datos para este semestre</td></tr>';
-  } catch {
-    document.getElementById('semestral-cards').innerHTML = '<div class="empty">Error cargando datos</div>';
-  }
+  } catch { document.getElementById('semestral-cards').innerHTML = '<div class="empty">Error cargando datos</div>'; }
+}
+
+// ── GENERAR REPORTE PDF ──────────────────────────────────────────
+async function generarReporte() {
+  const desde      = document.getElementById('r-desde').value;
+  const hasta      = document.getElementById('r-hasta').value;
+  const sector     = document.getElementById('r-sector').value;
+  const condominio = document.getElementById('r-condominio').value;
+  if (!desde || !hasta) { alert('Selecciona un rango de fechas.'); return; }
+
+  document.getElementById('reporte-stats').style.display = 'grid';
+  document.getElementById('reporte-stats').innerHTML = '<div class="loading"><div class="spinner"></div> Cargando...</div>';
+  document.getElementById('reporte-chart-wrap').style.display = 'none';
+  document.getElementById('reporte-tabla-wrap').style.display = 'none';
+  document.getElementById('btn-pdf-gen').classList.remove('visible');
+
+  let url = `/api/stats/rango?desde=${desde}&hasta=${hasta}`;
+  if (sector !== 'todos') url += `&sector=${encodeURIComponent(sector)}`;
+  if (condominio !== 'todos') url += `&condominio=${encodeURIComponent(condominio)}`;
+
+  try {
+    const data = await apiGet(url);
+    const fechaDesde = new Date(desde + 'T12:00:00').toLocaleDateString('es-CL', { day:'2-digit', month:'long', year:'numeric' });
+    const fechaHasta = new Date(hasta + 'T12:00:00').toLocaleDateString('es-CL', { day:'2-digit', month:'long', year:'numeric' });
+    const filtroTexto = sector !== 'todos' ? ` · Sector: ${sector}` : condominio !== 'todos' ? ` · Condominio: ${condominio}` : ' · Todos los sectores';
+    document.getElementById('pdf-periodo').textContent = `${fechaDesde} — ${fechaHasta}${filtroTexto}`;
+    document.getElementById('pdf-emision').textContent = `Emitido el ${new Date().toLocaleDateString('es-CL', { day:'2-digit', month:'long', year:'numeric', hour:'2-digit', minute:'2-digit' })}`;
+    document.getElementById('pdf-subtitulo').textContent = `Sistema de reciclaje inteligente de latas — Temuco, Chile${filtroTexto}`;
+    document.getElementById('pdf-footer').textContent = `Kuru Mapu · Reporte generado el ${new Date().toLocaleDateString('es-CL')} · Sistema IoT de reciclaje de aluminio · Temuco, Chile`;
+
+    const latas = data.total_latas || 0;
+    document.getElementById('reporte-stats').innerHTML = `
+      <div class="card"><div class="card-label">LATAS RECICLADAS</div><div class="card-num">${latas.toLocaleString('es-CL')}</div><div class="card-sub">en el período</div></div>
+      <div class="card"><div class="card-label">KG RECICLADOS</div><div class="card-num">${(latas * 0.015).toFixed(2)}</div><div class="card-sub">estimado (15g/lata)</div></div>
+      <div class="card"><div class="card-label">SESIONES</div><div class="card-num">${data.total_sesiones||0}</div><div class="card-sub">registros de reciclaje</div></div>
+      <div class="card"><div class="card-label">SECTORES ACTIVOS</div><div class="card-num">${(data.por_sector||[]).length}</div><div class="card-sub">con actividad</div></div>
+    `;
+
+    const porMes = data.por_mes || [];
+    document.getElementById('reporte-chart-wrap').style.display = 'block';
+    const chartEl = document.getElementById('reporte-chart');
+    chartEl.innerHTML = '';
+    if (porMes.length === 0) {
+      chartEl.innerHTML = '<div style="color:var(--texto-sec);padding:32px;text-align:center;width:100%">Sin datos en este período</div>';
+    } else {
+      const maxVal = Math.max(...porMes.map(m => m.total_latas), 1);
+      porMes.forEach(m => {
+        const val = m.total_latas || 0;
+        const altura = Math.max((val / maxVal) * 140, 4);
+        const [anio, mes] = m.mes.split('-');
+        const label = `${MESES[parseInt(mes)-1]} ${anio.slice(2)}`;
+        const col = document.createElement('div');
+        col.className = 'bar-col';
+        col.innerHTML = `<div class="bar-val">${val > 0 ? val.toLocaleString('es-CL') : ''}</div><div class="bar-fill" style="height:${altura}px"></div><div class="bar-label">${label}</div>`;
+        chartEl.appendChild(col);
+      });
+    }
+
+    const ranking = data.por_sector || [];
+    document.getElementById('reporte-tabla-wrap').style.display = 'block';
+    document.getElementById('reporte-tabla').innerHTML = ranking.length
+      ? ranking.map((r,i) => `<tr><td style="color:var(--texto-sec)">${i+1}</td><td>${r.sector||'—'}</td><td style="color:var(--texto-sec)">${r.condominio||'—'}</td><td class="mono">${(r.total_latas||0).toLocaleString('es-CL')}</td><td class="mono">${((r.total_latas||0)*0.015).toFixed(2)} kg</td><td style="color:var(--texto-sec)">${r.total_sesiones||0}</td></tr>`).join('')
+      : '<tr><td colspan="6" style="text-align:center;color:var(--texto-sec);padding:32px">Sin datos para este período</td></tr>';
+
+    document.getElementById('btn-pdf-gen').classList.add('visible');
+  } catch { document.getElementById('reporte-stats').innerHTML = '<div class="empty">Error cargando datos. Intenta de nuevo.</div>'; }
 }
 </script>
 </body>
