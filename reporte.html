@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kuru Mapu — Generador de Reportes</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --verde: #00FF88;
+  --verde-dark: #00CC6A;
+  --verde-dim: rgba(0,255,136,0.12);
+  --negro: #080C0A;
+  --card: #0F1410;
+  --card2: #141A15;
+  --border: #1E2B1F;
+  --texto: #E8F0E9;
+  --texto-sec: #6B8A6E;
+  --rojo: #FF4444;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--negro); color:var(--texto); font-family:'DM Sans',sans-serif; min-height:100vh; }
+
+/* LOGIN */
+#login-screen {
+  min-height:100vh; display:flex; align-items:center; justify-content:center;
+}
+.login-box {
+  background:var(--card); border:1px solid var(--border); border-radius:20px;
+  padding:48px; width:100%; max-width:400px;
+}
+.login-logo { display:flex; align-items:center; gap:12px; margin-bottom:32px; }
+.login-logo img { width:40px; height:40px; border-radius:10px; }
+.login-logo span { font-family:'Syne',sans-serif; font-weight:700; font-size:20px; }
+.login-badge {
+  display:inline-block; background:var(--verde-dim); border:1px solid rgba(0,255,136,0.3);
+  color:var(--verde); font-size:11px; font-weight:600; letter-spacing:2px; text-transform:uppercase;
+  padding:4px 10px; border-radius:99px; margin-bottom:24px;
+}
+.form-group { margin-bottom:16px; }
+.form-group label { display:block; font-size:12px; font-weight:500; color:var(--texto-sec); margin-bottom:6px; }
+.form-group input {
+  width:100%; background:var(--card2); border:1px solid var(--border); border-radius:10px;
+  padding:12px 14px; color:var(--texto); font-family:'DM Sans',sans-serif; font-size:15px; outline:none;
+}
+.form-group input:focus { border-color:var(--verde); }
+.btn-primary {
+  width:100%; background:var(--verde); color:#000; border:none; border-radius:10px;
+  padding:14px; font-family:'Syne',sans-serif; font-weight:700; font-size:15px; cursor:pointer;
+}
+.btn-primary:hover { background:var(--verde-dark); }
+.login-error { color:var(--rojo); font-size:13px; margin-top:12px; display:none; text-align:center; }
+
+/* APP */
+#app { display:none; }
+.topbar {
+  background:var(--card); border-bottom:1px solid var(--border);
+  padding:16px 32px; display:flex; align-items:center; justify-content:space-between;
+}
+.topbar-logo { display:flex; align-items:center; gap:10px; }
+.topbar-logo img { width:28px; height:28px; border-radius:6px; }
+.topbar-logo span { font-family:'Syne',sans-serif; font-weight:700; font-size:16px; }
+.topbar-badge {
+  background:var(--verde-dim); border:1px solid rgba(0,255,136,0.3); color:var(--verde);
+  font-size:11px; font-weight:600; letter-spacing:1px; padding:3px 10px; border-radius:99px;
+}
+.topbar-right { display:flex; align-items:center; gap:16px; }
+.btn-logout-top {
+  background:none; border:1px solid var(--border); color:var(--texto-sec); border-radius:8px;
+  padding:6px 14px; font-size:13px; cursor:pointer; transition:all .2s;
+}
+.btn-logout-top:hover { border-color:var(--rojo); color:var(--rojo); }
+.btn-volver {
+  background:var(--verde-dim); border:1px solid rgba(0,255,136,0.3); color:var(--verde);
+  border-radius:8px; padding:6px 14px; font-size:13px; cursor:pointer; text-decoration:none;
+  display:inline-flex; align-items:center; gap:6px;
+}
+
+.main { padding:32px; max-width:1100px; margin:0 auto; }
+.page-header { margin-bottom:32px; }
+.page-header h1 { font-family:'Syne',sans-serif; font-size:28px; font-weight:800; margin-bottom:4px; }
+.page-header p { color:var(--texto-sec); font-size:14px; }
+
+/* FORMULARIO DE FILTROS */
+.filtros-card {
+  background:var(--card); border:1px solid var(--border); border-radius:16px;
+  padding:28px; margin-bottom:24px;
+}
+.filtros-card h3 { font-family:'Syne',sans-serif; font-size:16px; font-weight:700; margin-bottom:20px; }
+.filtros-grid { display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:16px; margin-bottom:20px; }
+.filtro-group label { display:block; font-size:12px; color:var(--texto-sec); margin-bottom:6px; letter-spacing:0.5px; }
+.filtro-input, .filtro-select {
+  width:100%; background:var(--card2); border:1px solid var(--border); border-radius:8px;
+  padding:10px 14px; color:var(--texto); font-family:'DM Sans',sans-serif; font-size:14px; outline:none;
+}
+.filtro-input:focus, .filtro-select:focus { border-color:var(--verde); }
+.filtro-select option { background:var(--card2); }
+.filtros-acciones { display:flex; gap:12px; }
+.btn-generar {
+  background:var(--verde); color:#000; border:none; border-radius:8px;
+  padding:10px 28px; font-family:'Syne',sans-serif; font-weight:700; font-size:14px; cursor:pointer;
+}
+.btn-generar:hover { background:var(--verde-dark); }
+.btn-pdf {
+  background:var(--card2); color:var(--texto); border:1px solid var(--border); border-radius:8px;
+  padding:10px 28px; font-family:'Syne',sans-serif; font-weight:700; font-size:14px; cursor:pointer;
+  display:none; align-items:center; gap:8px;
+}
+.btn-pdf:hover { border-color:var(--verde); color:var(--verde); }
+.btn-pdf.visible { display:flex; }
+
+/* PREVIEW */
+#preview { display:none; }
+#preview.visible { display:block; }
+
+.stats-row { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:24px; }
+.stat-card {
+  background:var(--card); border:1px solid var(--border); border-radius:12px; padding:20px;
+}
+.stat-card .label { font-size:11px; color:var(--texto-sec); margin-bottom:8px; letter-spacing:0.5px; }
+.stat-card .num { font-family:'Syne',sans-serif; font-size:32px; font-weight:800; color:var(--verde); }
+.stat-card .sub { font-size:12px; color:var(--texto-sec); margin-top:4px; }
+
+.chart-card {
+  background:var(--card); border:1px solid var(--border); border-radius:12px; padding:24px; margin-bottom:24px;
+}
+.chart-card h3 { font-family:'Syne',sans-serif; font-size:15px; font-weight:700; margin-bottom:20px; }
+.bar-chart { display:flex; gap:8px; align-items:flex-end; height:160px; }
+.bar-col { flex:1; display:flex; flex-direction:column; align-items:center; gap:4px; min-width:0; }
+.bar-fill { width:100%; border-radius:4px 4px 0 0; background:var(--verde); min-height:4px; }
+.bar-label { font-size:10px; color:var(--texto-sec); text-align:center; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; width:100%; }
+.bar-val { font-size:10px; font-family:'DM Mono',monospace; color:var(--verde); }
+
+.tabla-card {
+  background:var(--card); border:1px solid var(--border); border-radius:12px; overflow:hidden; margin-bottom:24px;
+}
+.tabla-header { padding:16px 20px; border-bottom:1px solid var(--border); }
+.tabla-header h3 { font-family:'Syne',sans-serif; font-size:15px; font-weight:700; }
+table { width:100%; border-collapse:collapse; }
+th { padding:10px 20px; text-align:left; font-size:11px; font-weight:600; color:var(--texto-sec); letter-spacing:1px; text-transform:uppercase; border-bottom:1px solid var(--border); background:var(--card2); }
+td { padding:12px 20px; font-size:14px; border-bottom:1px solid var(--border); }
+tr:last-child td { border-bottom:none; }
+.mono { font-family:'DM Mono',monospace; color:var(--verde); font-size:13px; }
+
+.loading { display:flex; align-items:center; justify-content:center; padding:48px; color:var(--texto-sec); gap:12px; }
+.spinner { width:20px; height:20px; border:2px solid var(--border); border-top-color:var(--verde); border-radius:50%; animation:spin .8s linear infinite; }
+@keyframes spin { to { transform:rotate(360deg); } }
+
+/* ===== ESTILOS DE IMPRESIÓN / PDF ===== */
+@media print {
+  * { -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
+  body { background:#fff !important; color:#000 !important; font-family:'DM Sans',Arial,sans-serif; }
+  .topbar, .filtros-card, .btn-pdf, .btn-generar, .filtros-acciones, #login-screen { display:none !important; }
+  #app { display:block !important; }
+  #preview { display:block !important; }
+  .main { padding:0 !important; max-width:100% !important; }
+  .page-header { display:none; }
+
+  /* Header del PDF */
+  .pdf-header { display:flex !important; }
+
+  .stat-card {
+    background:#F8FFF8 !important; border:1px solid #CCC !important;
+  }
+  .stat-card .num { color:#007A40 !important; }
+  .stat-card .label, .stat-card .sub { color:#666 !important; }
+
+  .chart-card, .tabla-card {
+    background:#fff !important; border:1px solid #CCC !important;
+    break-inside:avoid;
+  }
+  .chart-card h3, .tabla-header h3 { color:#000 !important; }
+  .bar-fill { background:#007A40 !important; }
+  .bar-label { color:#666 !important; }
+  .bar-val { color:#007A40 !important; }
+
+  th { background:#F0F0F0 !important; color:#333 !important; }
+  td { color:#000 !important; }
+  .mono { color:#007A40 !important; }
+  .tabla-header { background:#F8FFF8 !important; }
+
+  .stats-row { grid-template-columns:repeat(4,1fr) !important; }
+}
+
+/* Header visible solo en PDF */
+.pdf-header {
+  display:none;
+  align-items:center; justify-content:space-between;
+  padding:24px 0; border-bottom:3px solid #007A40; margin-bottom:24px;
+}
+.pdf-header-left { display:flex; align-items:center; gap:16px; }
+.pdf-header-left img { width:48px; height:48px; border-radius:10px; }
+.pdf-header-title { font-family:'Syne',sans-serif; font-size:22px; font-weight:800; color:#000; }
+.pdf-header-sub { font-size:13px; color:#666; margin-top:2px; }
+.pdf-header-right { text-align:right; }
+.pdf-header-periodo { font-size:13px; color:#007A40; font-weight:600; }
+.pdf-header-fecha { font-size:12px; color:#999; margin-top:4px; }
+.pdf-footer {
+  display:none; margin-top:32px; padding-top:16px; border-top:1px solid #CCC;
+  font-size:11px; color:#999; text-align:center;
+}
+@media print {
+  .pdf-header { display:flex !important; }
+  .pdf-footer { display:block !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login-screen">
+  <div class="login-box">
+    <div class="login-logo">
+      <img src="logo.png" alt="KM" onerror="this.style.display='none'">
+      <span>Kuru Mapu</span>
+    </div>
+    <div class="login-badge">Generador de Reportes</div>
+    <h2 style="font-family:Syne,sans-serif;font-size:24px;font-weight:800;margin-bottom:8px">Acceso admin</h2>
+    <p style="color:var(--texto-sec);font-size:14px;margin-bottom:28px">Ingresa tus credenciales para continuar.</p>
+    <div class="form-group">
+      <label>CORREO</label>
+      <input type="email" id="login-email" placeholder="admin@kurumapu.cl">
+    </div>
+    <div class="form-group">
+      <label>CONTRASEÑA</label>
+      <input type="password" id="login-pass" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()">
+    </div>
+    <button class="btn-primary" onclick="doLogin()">Ingresar</button>
+    <p class="login-error" id="login-error">Credenciales incorrectas.</p>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <div class="topbar">
+    <div class="topbar-logo">
+      <img src="logo.png" alt="KM" onerror="this.style.display='none'">
+      <span>Kuru Mapu</span>
+      <span class="topbar-badge">Reportes PDF</span>
+    </div>
+    <div class="topbar-right">
+      <span id="topbar-nombre" style="font-size:13px;color:var(--texto-sec)"></span>
+      <button class="btn-logout-top" onclick="doLogout()">Cerrar sesión</button>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="page-header">
+      <h1>Generador de reportes</h1>
+      <p>Filtra por período y sector, previsualiza y descarga el PDF.</p>
+    </div>
+
+    <!-- FILTROS -->
+    <div class="filtros-card">
+      <h3>📋 Configurar reporte</h3>
+      <div class="filtros-grid">
+        <div class="filtro-group">
+          <label>FECHA INICIO</label>
+          <input type="date" class="filtro-input" id="f-desde">
+        </div>
+        <div class="filtro-group">
+          <label>FECHA FIN</label>
+          <input type="date" class="filtro-input" id="f-hasta">
+        </div>
+        <div class="filtro-group">
+          <label>SECTOR</label>
+          <select class="filtro-select" id="f-sector">
+            <option value="todos">Todos los sectores</option>
+          </select>
+        </div>
+        <div class="filtro-group">
+          <label>CONDOMINIO</label>
+          <select class="filtro-select" id="f-condominio">
+            <option value="todos">Todos los condominios</option>
+          </select>
+        </div>
+      </div>
+      <div class="filtros-acciones">
+        <button class="btn-generar" onclick="generarReporte()">Ver reporte</button>
+        <button class="btn-pdf" id="btn-pdf" onclick="imprimirPDF()">🖨️ Descargar PDF</button>
+      </div>
+    </div>
+
+    <!-- PREVIEW -->
+    <div id="preview">
+
+      <!-- HEADER DEL PDF (solo visible al imprimir) -->
+      <div class="pdf-header">
+        <div class="pdf-header-left">
+          <img src="logo.png" alt="KM" onerror="this.style.display='none'">
+          <div>
+            <div class="pdf-header-title">Kuru Mapu — Reporte de Reciclaje</div>
+            <div class="pdf-header-sub" id="pdf-subtitulo">Sistema de reciclaje inteligente de latas — Temuco, Chile</div>
+          </div>
+        </div>
+        <div class="pdf-header-right">
+          <div class="pdf-header-periodo" id="pdf-periodo"></div>
+          <div class="pdf-header-fecha" id="pdf-emision"></div>
+        </div>
+      </div>
+
+      <!-- STATS -->
+      <div class="stats-row" id="stats-row">
+        <div class="loading"><div class="spinner"></div></div>
+      </div>
+
+      <!-- GRÁFICO -->
+      <div class="chart-card">
+        <h3>Evolución de latas recicladas por período</h3>
+        <div class="bar-chart" id="chart-barras"></div>
+      </div>
+
+      <!-- TABLA RANKING -->
+      <div class="tabla-card">
+        <div class="tabla-header"><h3>Ranking por sector / condominio</h3></div>
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Sector</th>
+              <th>Condominio</th>
+              <th>Latas recicladas</th>
+              <th>Kg reciclados</th>
+              <th>Sesiones</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-ranking"></tbody>
+        </table>
+      </div>
+
+      <!-- FOOTER PDF -->
+      <div class="pdf-footer" id="pdf-footer"></div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+const API = 'https://abollalatas-api-production.up.railway.app';
+let token = localStorage.getItem('km_admin_token');
+let userNombre = localStorage.getItem('km_admin_nombre');
+let datosReporte = null;
+
+// ── AUTH ──────────────────────────────────────────────────────
+async function doLogin() {
+  const email = document.getElementById('login-email').value;
+  const pass  = document.getElementById('login-pass').value;
+  const errEl = document.getElementById('login-error');
+  errEl.style.display = 'none';
+  try {
+    const res = await fetch(`${API}/api/auth/login`, {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ email, password: pass })
+    });
+    const data = await res.json();
+    if (data.token) {
+      token = data.token;
+      userNombre = data.nombre;
+      localStorage.setItem('km_admin_token', token);
+      localStorage.setItem('km_admin_nombre', userNombre);
+      iniciarApp();
+    } else {
+      errEl.style.display = 'block';
+    }
+  } catch {
+    errEl.style.display = 'block';
+  }
+}
+
+function doLogout() {
+  localStorage.removeItem('km_admin_token');
+  localStorage.removeItem('km_admin_nombre');
+  token = null;
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('login-screen').style.display = 'flex';
+}
+
+async function apiGet(path) {
+  const res = await fetch(`${API}${path}`, {
+    headers: { 'Authorization': `Bearer ${token}` }
+  });
+  return await res.json();
+}
+
+// ── INIT ──────────────────────────────────────────────────────
+async function iniciarApp() {
+  document.getElementById('login-screen').style.display = 'none';
+  document.getElementById('app').style.display = 'block';
+  document.getElementById('topbar-nombre').textContent = userNombre || '';
+
+  // Fechas por defecto: primer día del mes actual hasta hoy
+  const hoy = new Date();
+  const primerDia = new Date(hoy.getFullYear(), hoy.getMonth(), 1);
+  document.getElementById('f-desde').value = primerDia.toISOString().split('T')[0];
+  document.getElementById('f-hasta').value = hoy.toISOString().split('T')[0];
+
+  // Cargar opciones de sector y condominio
+  try {
+    const data = await apiGet(`/api/stats/rango?desde=2020-01-01&hasta=2099-12-31`);
+    const selSector = document.getElementById('f-sector');
+    const selCond   = document.getElementById('f-condominio');
+    (data.sectores_disponibles || []).forEach(s => {
+      const opt = document.createElement('option');
+      opt.value = s; opt.textContent = s;
+      selSector.appendChild(opt);
+    });
+    (data.condominios_disponibles || []).forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = c; opt.textContent = c;
+      selCond.appendChild(opt);
+    });
+  } catch {}
+}
+
+if (token) iniciarApp();
+
+// ── GENERAR REPORTE ───────────────────────────────────────────
+async function generarReporte() {
+  const desde     = document.getElementById('f-desde').value;
+  const hasta     = document.getElementById('f-hasta').value;
+  const sector    = document.getElementById('f-sector').value;
+  const condominio = document.getElementById('f-condominio').value;
+
+  if (!desde || !hasta) {
+    alert('Selecciona un rango de fechas.');
+    return;
+  }
+
+  document.getElementById('preview').classList.add('visible');
+  document.getElementById('stats-row').innerHTML = '<div class="loading"><div class="spinner"></div> Cargando datos...</div>';
+  document.getElementById('chart-barras').innerHTML = '';
+  document.getElementById('tabla-ranking').innerHTML = '';
+  document.getElementById('btn-pdf').classList.remove('visible');
+
+  let url = `/api/stats/rango?desde=${desde}&hasta=${hasta}`;
+  if (sector !== 'todos') url += `&sector=${encodeURIComponent(sector)}`;
+  if (condominio !== 'todos') url += `&condominio=${encodeURIComponent(condominio)}`;
+
+  try {
+    const data = await apiGet(url);
+    datosReporte = data;
+
+    // Textos del PDF
+    const fechaDesde = new Date(desde + 'T12:00:00').toLocaleDateString('es-CL', { day:'2-digit', month:'long', year:'numeric' });
+    const fechaHasta = new Date(hasta + 'T12:00:00').toLocaleDateString('es-CL', { day:'2-digit', month:'long', year:'numeric' });
+    const filtroTexto = sector !== 'todos' ? ` · Sector: ${sector}` : condominio !== 'todos' ? ` · Condominio: ${condominio}` : ' · Todos los sectores';
+    document.getElementById('pdf-periodo').textContent = `${fechaDesde} — ${fechaHasta}${filtroTexto}`;
+    document.getElementById('pdf-emision').textContent = `Emitido el ${new Date().toLocaleDateString('es-CL', { day:'2-digit', month:'long', year:'numeric', hour:'2-digit', minute:'2-digit' })}`;
+    document.getElementById('pdf-subtitulo').textContent = `Sistema de reciclaje inteligente de latas — Temuco, Chile${filtroTexto}`;
+    document.getElementById('pdf-footer').textContent = `Kuru Mapu — Reporte generado el ${new Date().toLocaleDateString('es-CL')} · Sistema IoT de reciclaje de aluminio · Temuco, Chile`;
+
+    // Stats
+    const latas    = data.total_latas || 0;
+    const sesiones = data.total_sesiones || 0;
+    const kg       = parseFloat(data.kg_reciclados || 0);
+    const sectoresActivos = (data.por_sector || []).length;
+
+    document.getElementById('stats-row').innerHTML = `
+      <div class="stat-card">
+        <div class="label">LATAS RECICLADAS</div>
+        <div class="num">${latas.toLocaleString('es-CL')}</div>
+        <div class="sub">en el período</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">KG RECICLADOS</div>
+        <div class="num">${kg.toLocaleString('es-CL')}</div>
+        <div class="sub">estimado (15g/lata)</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">SESIONES</div>
+        <div class="num">${sesiones}</div>
+        <div class="sub">registros de reciclaje</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">SECTORES ACTIVOS</div>
+        <div class="num">${sectoresActivos}</div>
+        <div class="sub">con actividad</div>
+      </div>
+    `;
+
+    // Gráfico por mes
+    const porMes = data.por_mes || [];
+    const chartEl = document.getElementById('chart-barras');
+    chartEl.innerHTML = '';
+    if (porMes.length === 0) {
+      chartEl.innerHTML = '<div style="color:var(--texto-sec);padding:32px;text-align:center;width:100%">Sin datos en este período</div>';
+    } else {
+      const maxVal = Math.max(...porMes.map(m => m.total_latas), 1);
+      porMes.forEach(m => {
+        const val    = m.total_latas || 0;
+        const altura = Math.max((val / maxVal) * 140, 4);
+        const [anio, mes] = m.mes.split('-');
+        const MESES = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+        const label = `${MESES[parseInt(mes)-1]} ${anio.slice(2)}`;
+        const col = document.createElement('div');
+        col.className = 'bar-col';
+        col.innerHTML = `
+          <div class="bar-val">${val > 0 ? val.toLocaleString('es-CL') : ''}</div>
+          <div class="bar-fill" style="height:${altura}px"></div>
+          <div class="bar-label">${label}</div>
+        `;
+        chartEl.appendChild(col);
+      });
+    }
+
+    // Tabla ranking
+    const ranking = data.por_sector || [];
+    const tbody = document.getElementById('tabla-ranking');
+    if (ranking.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--texto-sec);padding:32px">Sin datos para este período</td></tr>';
+    } else {
+      tbody.innerHTML = ranking.map((r, i) => `
+        <tr>
+          <td style="color:var(--texto-sec)">${i+1}</td>
+          <td>${r.sector || '—'}</td>
+          <td style="color:var(--texto-sec)">${r.condominio || '—'}</td>
+          <td class="mono">${(r.total_latas||0).toLocaleString('es-CL')}</td>
+          <td class="mono">${((r.total_latas||0)*0.015).toFixed(2)} kg</td>
+          <td style="color:var(--texto-sec)">${r.total_sesiones||0}</td>
+        </tr>
+      `).join('');
+    }
+
+    document.getElementById('btn-pdf').classList.add('visible');
+
+  } catch (e) {
+    document.getElementById('stats-row').innerHTML = '<div class="loading">Error cargando datos. Intenta de nuevo.</div>';
+  }
+}
+
+// ── IMPRIMIR PDF ──────────────────────────────────────────────
+function imprimirPDF() {
+  window.print();
+}
+</script>
+</body>
+</html>
